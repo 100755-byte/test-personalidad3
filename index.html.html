@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Test de Superhéroe</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 500px;
+    background: rgba(0,0,0,0.8);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.7);
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+#progress {
+    height: 10px;
+    background: #444;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+#bar {
+    height: 10px;
+    width: 0%;
+    background: #00ffcc;
+    transition: 0.3s;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.options {
+    display: grid;
+    gap: 10px;
+}
+
+.option {
+    padding: 10px;
+    border-radius: 10px;
+    background: #1e90ff;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 16px;
+}
+
+.option:hover {
+    background: #00c6ff;
+    transform: scale(1.05);
+}
+
+#result {
+    font-size: 20px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🦸 Test de Superhéroe</h1>
+    <div id="progress"><div id="bar"></div></div>
+    <div id="quiz"></div>
+    <div id="result"></div>
+</div>
+
+<script>
+const preguntas = [
+{q:"1. Ves a alguien en peligro...", o:["💥 Ayudo sin pensar","🧠 Analizo","🤝 Busco ayuda","🕶 Evito problemas"], v:["A","B","C","D"]},
+{q:"2. Tu poder ideal...", o:["💪 Fuerza","🧠 Inteligencia","⚡ Velocidad","🔮 Mental"], v:["A","B","C","D"]},
+{q:"3. Tu debilidad...", o:["🔥 Impulsivo","🤯 Piensas mucho","😅 Confías","💔 Emociones"], v:["A","B","C","D"]},
+{q:"4. Tu traje...", o:["🟥 Llamativo","🤖 Tecnológico","🟦 Ligero","⬛ Oscuro"], v:["A","B","C","D"]},
+{q:"5. Motivación...", o:["🛡 Proteger","⚖ Justicia","👥 Amigos","👑 Poder"], v:["A","B","C","D"]},
+{q:"6. En pelea...", o:["👊 Atacas","🎯 Estrategia","🏃 Esquivas","🧠 Controlas"], v:["A","B","C","D"]},
+{q:"7. Tu enemigo...", o:["💪 Fuerte","🧠 Inteligente","⚡ Rápido","🎭 Manipulador"], v:["A","B","C","D"]},
+{q:"8. Tiempo libre...", o:["🏋 Entrenar","📚 Aprender","🎉 Amigos","🌙 Pensar"], v:["A","B","C","D"]},
+{q:"9. Vivirías...", o:["🌆 Ciudad","🏠 Base","🌍 Viajando","🕳 Oculto"], v:["A","B","C","D"]},
+{q:"10. Cómo te recuerdan...", o:["🌟 Héroe","🧠 Genio","🤝 Amigo","🔥 Poderoso"], v:["A","B","C","D"]}
+];
+
+let actual = 0;
+let conteo = {A:0,B:0,C:0,D:0};
+
+function mostrarPregunta() {
+    let p = preguntas[actual];
+    let html = `<div class="question">${p.q}</div><div class="options">`;
+    p.o.forEach((op,i)=>{
+        html += `<div class="option" onclick="responder('${p.v[i]}')">${op}</div>`;
+    });
+    html += "</div>";
+    document.getElementById("quiz").innerHTML = html;
+
+    let progreso = ((actual)/preguntas.length)*100;
+    document.getElementById("bar").style.width = progreso + "%";
+}
+
+function responder(val) {
+    conteo[val]++;
+    actual++;
+    if(actual < preguntas.length){
+        mostrarPregunta();
+    } else {
+        mostrarResultado();
+    }
+}
+
+function mostrarResultado(){
+    let res = Object.keys(conteo).reduce((a,b)=> conteo[a]>conteo[b]?a:b);
+
+    let texto="";
+    if(res==="A") texto="💪 Eres un HÉROE CLÁSICO";
+    if(res==="B") texto="🧠 Eres un GENIO ESTRATEGA";
+    if(res==="C") texto="⚡ Eres RÁPIDO Y LEAL";
+    if(res==="D") texto="🧩 Eres MISTERIOSO Y MENTAL";
+
+    document.getElementById("quiz").innerHTML="";
+    document.getElementById("bar").style.width="100%";
+    document.getElementById("result").innerHTML=texto + "<br><br>🔁 Recarga para jugar otra vez";
+}
+
+mostrarPregunta();
+</script>
+
+</body>
+</html>
